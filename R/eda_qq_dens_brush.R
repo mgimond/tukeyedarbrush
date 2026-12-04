@@ -2,37 +2,53 @@
 #' @importFrom graphics par plot rect abline points polygon legend box
 #' @importFrom stats quantile median density
 #'
-#' @title Interactive Linked Brushing for Empirical Q-Q and Density Distributions
+#' @title Interactive Linked Brushing for Empirical Q-Q and Density
+#'   Distributions
 #'
-#' @description \code{eda_qq_dens_brush} launches an interactive Shiny application
-#'   featuring side-by-side linked brushing between an empirical Q-Q plot and
-#'   overlapping kernel density distributions.
+#' @description \code{eda_qq_dens_brush} launches an interactive Shiny
+#'   application featuring side-by-side linked brushing between an empirical Q-Q
+#'   plot and overlapping kernel density distributions.
 #'
-#' @param x A numeric vector, or a data frame containing continuous and categorical variables.
-#' @param y A numeric vector, or unquoted column name if \code{x} is a data frame.
-#' @param fac Unquoted categorical factor column name if \code{x} is a data frame.
-#' @param p Numeric; power transformation exponent passed to \code{\link[tukeyedar]{eda_qq}}.
-#' @param tukey Logical; if \code{TRUE}, applies a Tukey power transformation instead of Box-Cox.
-#' @param md Logical; if \code{TRUE}, initializes the left panel as a Tukey Mean-Difference plot (defaults to \code{FALSE}).
-#' @param inner Fraction of inner data captured by the quantile shading box (defaults to \code{0.75}).
-#' @param grey Grey level applied to plot borders and axis annotations (\code{0} to \code{1}, with \code{1} = black).
-#' @param xlab Label for the x-variable. Defaults to the variable or factor level name.
-#' @param ylab Label for the y-variable. Defaults to the variable or factor level name.
-#' @param ... Additional data-processing arguments passed directly to \code{\link[tukeyedar]{eda_qq}}
-#'   (e.g., \code{base}, \code{fx}, \code{fy}, \code{q.type}, or \code{switch}).
+#' @param x A numeric vector, or a data frame containing continuous and
+#'   categorical variables.
+#' @param y A numeric vector, or unquoted column name if \code{x} is a data
+#'   frame.
+#' @param fac Unquoted categorical factor column name if \code{x} is a data
+#'   frame.
+#' @param p Numeric; power transformation exponent passed to
+#'   \code{\link[tukeyedar]{eda_qq}}.
+#' @param tukey Logical; if \code{TRUE}, applies a Tukey power transformation
+#'   instead of Box-Cox.
+#' @param md Logical; if \code{TRUE}, initializes the left panel as a Tukey
+#'   Mean-Difference plot (defaults to \code{FALSE}).
+#' @param inner Fraction of inner data captured by the quantile shading box
+#'   (defaults to \code{0.75}).
+#' @param grey Grey level applied to plot borders and axis annotations (\code{0}
+#'   to \code{1}, with \code{1} = black).
+#' @param xlab Label for the x-variable. Defaults to the variable or factor
+#'   level name.
+#' @param ylab Label for the y-variable. Defaults to the variable or factor
+#'   level name.
+#' @param ... Additional data-processing arguments passed directly to
+#'   \code{\link[tukeyedar]{eda_qq}} (e.g., \code{base}, \code{fx}, \code{fy},
+#'   \code{q.type}, or \code{switch}).
 #'
-#' @return Launches a Shiny application in the default web browser or RStudio viewer pane.
+#' @return Launches a Shiny application in the default web browser or RStudio
+#'   viewer pane.
 #'
-#' @details
-#' The function uses \code{tukeyedar::eda_qq(..., plot = FALSE)} as a data-preparation engine
-#' to perform missing value removal, power transformations (\code{p}), axis formula evaluations
-#' (\code{fx}, \code{fy}), and quantile interpolation across unequal batch sizes.
+#' @details The function uses \code{tukeyedar::eda_qq(..., plot = FALSE)} as a
+#' data-preparation engine to perform missing value removal, power
+#' transformations (\code{p}), axis formula evaluations (\code{fx}, \code{fy}),
+#' and quantile interpolation across unequal batch sizes.
 #'
-#' \bold{Note on Graphical Parameters:} Graphical rendering parameters of \code{\link[tukeyedar]{eda_qq}}
-#' (such as \code{pch}, \code{p.col}, \code{qcol}, or \code{tails}) are ignored during the data prep step
-#' because \code{plot = FALSE} disables \code{eda_qq}'s internal static graphics engine. Visual styling of the
-#' interactive canvas is instead controlled directly by \code{eda_qq_dens_brush} via \code{grey},
-#' \code{col_y}, and \code{inner}.
+#' \bold{Note on Graphical Parameters:} Graphical rendering parameters of
+#' \code{\link[tukeyedar]{eda_qq}} (such as \code{pch}, \code{p.col},
+#' \code{qcol}, or \code{tails}) are ignored during the data prep step because
+#' \code{plot = FALSE} disables \code{eda_qq}'s internal static graphics engine.
+#' Visual styling of the interactive canvas is instead controlled directly by
+#' \code{eda_qq_dens_brush} via \code{grey}, \code{col_y}, and \code{inner}.
+#'
+#' Currently, you cannot modify density parameters.
 #'
 #' \bold{Interactive Mechanics:}
 #' \itemize{
@@ -59,7 +75,7 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
                                inner = 0.75, grey = 0.6,
                                xlab = NULL, ylab = NULL, ...) {
 
-  # Capture caller environment for robust NSE evaluation
+  # Capture caller environment for NSE evaluation
   caller_env <- parent.frame()
 
   # Build initial template call to eda_qq
