@@ -1,0 +1,17 @@
+Package: tukeyedarbrush
+Title: Interactive Brushing Tools for tukeyedar
+Version: 0.1.0
+Authors@R: 
+    person("Manuel", "Gimond", email = "mgimond@gmail.com", role = c("aut", "cre"))
+Description: Provides interactive Shiny brushing tools linked to tukeyedar
+    EDA plots.
+License: MIT + file LICENSE
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports: 
+    graphics,
+    grDevices,
+    shiny,
+    stats,
+    tukeyedar
