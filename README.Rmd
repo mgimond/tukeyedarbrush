@@ -52,5 +52,4 @@ tenor1 <- subset(singer, voice.part == "Tenor 1", select = height, drop = TRUE)
 eda_qq_dens_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
 ```
 
-<!-- Optional: Save your screenshot into man/figures/ and uncomment the line below -->
-<!-- ![](man/figures/qq_dens_brush_example.png) -->
+ ![](man/figures/qq_dens_brush_example.png) 
