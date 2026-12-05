@@ -1,6 +1,6 @@
 #' @export
 #' @import shiny
-#' @importFrom graphics par plot rect abline points segments grid axis box title mtext
+#' @importFrom graphics par plot rect abline points segments lines polygon grid axis box title mtext
 #' @importFrom stats quantile median ave model.frame
 #' @importFrom grDevices rgb adjustcolor
 #' @title Interactive Linked Brushing for Residual-Fit Spread (RFS) Plots
