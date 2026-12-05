@@ -20,7 +20,7 @@
 #' @param dist_type Character; initial distribution plot on the right panel,
 #'   either \code{"histogram"} (default) or \code{"density"}.
 #' @param bins Integer; initial number of histogram bins when
-#'   \code{dist_type = "histogram"} (defaults to \code{20}).
+#'   \code{dist_type = "histogram"} (defaults to \code{10}).
 #' @param inner Fraction of inner data captured by the symmetry quantile shading
 #'   box (defaults to \code{0.75}).
 #' @param grey Grey level applied to plot borders and axis annotations
@@ -77,7 +77,7 @@
 
 eda_sym_brush <- function(x, p = 1, tukey = FALSE, base = exp(1),
                           dist_type = c("histogram", "density"),
-                          bins = 20, inner = 0.75, grey = 0.6, xlab = NULL) {
+                          bins = 10, inner = 0.75, grey = 0.6, xlab = NULL) {
 
   dist_type <- match.arg(dist_type)
   x_name <- if (is.null(xlab)) deparse(substitute(x)) else xlab
@@ -94,32 +94,75 @@ eda_sym_brush <- function(x, p = 1, tukey = FALSE, base = exp(1),
 
   # UI Layout
   ui <- fluidPage(
+    tags$head(tags$style(
+    HTML("
+      .well { padding: 10px 12px; }
+      .well .form-group { margin-bottom: 8px; }
+      .radio-inline + .radio-inline { margin-left: 0; }
+      .radio-inline { margin-right: 12px; }
+      #brush_info {
+        font-size: 10px;
+        line-height: 1.3;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+      }
+      #dist_type .radio-inline {
+         font-size: 13px; font-weight: normal; align-items: center;
+         display: inline-flex;}
+      #dist_type .radio-inline input[type=\"radio\"] {
+          position: static; margin: 0 5px 0 0;}
+      @media (min-width: 768px) {
+  .container-fluid > .row {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .container-fluid > .row > .col-sm-3 {
+    flex: 0 0 230px;
+    width: 230px;
+    max-width: 230px;
+  }
+  .container-fluid > .row > .col-sm-9 {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+}
+         "))
+    ),
     titlePanel(paste("Interactive Symmetry Q-Q & Distribution Brushing:", x_name)),
     sidebarLayout(
       sidebarPanel(
         width = 3,
         actionButton("help_btn", " Instructions", icon = icon("circle-info"),
-                     style = "margin-bottom: 15px; width: 100%;"),
-        radioButtons("dist_type", "Distribution Plot:",
-                     choices = c("Histogram" = "histogram", "Density" = "density"),
-                     selected = dist_type, inline = FALSE),
+                     style = "margin-bottom: 5px; width: 100%; margin-top: 2px;
+                             font-size: 12px"),
+        radioButtons("dist_type",
+                     label = tags$span("Distribution Plot:",
+                                       style = "font-size: 12px; font-weight: 600;"),
+                     choices = c("Hist" = "histogram", "Dens" = "density"),
+                     selected = dist_type, inline = TRUE),
         conditionalPanel(
           condition = "input.dist_type == 'histogram'",
           sliderInput("n_bins", "Histogram Bins:",
                       min = 5, max = 50, value = bins, step = 1)
         ),
-        sliderInput("p_power", "Power Transformation (p):",
+        sliderInput("p_power", "Power (p):",
                     min = -2, max = 2, value = p, step = 0.25, ticks = TRUE),
-        checkboxInput("tukey_opt", "Tukey Power Transformation", value = tukey),
+        checkboxInput("tukey_opt", "Tukey Option", value = tukey),
         verbatimTextOutput("brush_info"),
         actionButton("done_btn", "Done", icon = icon("check"),
-                     class = "btn-primary", style = "width: 100%; margin-top: 10px;")
+                     class = "btn-success", style = "width: 100%; margin-top: 2px;
+                                                     font-size: 12px")
       ),
       mainPanel(
         width = 9,
         fluidRow(
-          column(6, plotOutput("sym_plot", brush = "sym_brush", height = "460px")),
-          column(6, plotOutput("dist_plot", height = "460px"))
+          #column(6, plotOutput("sym_plot", brush = "sym_brush", height = "460px")),
+          column(6, plotOutput("sym_plot",
+                               brush = brushOpts(id = "sym_brush", delay = 200,
+                                                 delayType = "debounce",
+                                                 resetOnNew = FALSE), height = "auto")),
+          column(6, plotOutput("dist_plot", height = "auto"))
         )
       )
     )
@@ -136,7 +179,7 @@ eda_sym_brush <- function(x, p = 1, tukey = FALSE, base = exp(1),
           tags$p(tags$b("1. Symmetry Q-Q Plot (Left):"), " Plots lower-half distances from the median against upper-half distances. Points above y = x indicate the upper half stretches farther than the lower half (right skew)."),
           tags$p(tags$b("2. Linked Brushing:"), " Click and drag a rectangle on the left plot to highlight the matching lower-half and upper-half ranges on either side of the median (dashed line) in the distribution plot (right)."),
           tags$p(tags$b("3. Distribution Toggle:"), " Switch between a smooth kernel density curve and a histogram using the sidebar radio buttons."),
-          tags$p(tags$b("4. Power Transformation (p):"), " Adjust p to see how re-expression shifts points toward the y = x symmetry line."),
+          tags$p(tags$b("4. Power (p):"), " Adjust p to see how re-expression shifts points toward the y = x symmetry line."),
           tags$p(tags$b("5. Export Selection:"), " Click Done to close the window and invisibly return the brushed pairs as a data frame.")
         ),
         easyClose = TRUE,
@@ -174,7 +217,7 @@ eda_sym_brush <- function(x, p = 1, tukey = FALSE, base = exp(1),
         val_high   = med + upper_dist
       )
 
-      xlim_all <- range(x_trans, na.rm = TRUE)
+      xlim_all <- range(c(x_trans, sym_df$val_low, sym_df$val_high), na.rm = TRUE)
       dens <- density(x_trans)
 
       brks <- seq(xlim_all[1], xlim_all[2], length.out = input$n_bins + 1)
@@ -233,7 +276,11 @@ eda_sym_brush <- function(x, p = 1, tukey = FALSE, base = exp(1),
                pch = 21, col = "darkred", bg = "orange", cex = 1.4)
       }
       box(col = plotcol)
-    })
+    },
+    height = function() {
+      w <- session$clientData$output_sym_plot_width
+      if (is.null(w)) 460 else w }
+    )
 
     # Right Panel: Density or Histogram Distribution
     output$dist_plot <- renderPlot({
@@ -312,7 +359,11 @@ eda_sym_brush <- function(x, p = 1, tukey = FALSE, base = exp(1),
       # Dashed median line to mark the center of symmetry
       abline(v = med, col = "grey30", lty = 2, lwd = 1.5)
       box(col = plotcol)
-    })
+    },
+    height = function() {
+      w <- session$clientData$output_dist_plot_width
+      if (is.null(w)) 460 else w }
+    )
 
     # Sidebar Summary
     output$brush_info <- renderPrint({
@@ -320,12 +371,12 @@ eda_sym_brush <- function(x, p = 1, tukey = FALSE, base = exp(1),
       sym_df <- dp$sym_df
       sel <- selected_points()
       if (nrow(sel) == 0) {
-        cat("No points selected.\nDrag a selection box on the Symmetry Q-Q plot.")
+        cat("No points selected.")
       } else {
-        cat(sprintf("Selected %d of %d half-pairs\n", nrow(sel), nrow(sym_df)))
-        cat(sprintf("Median: %.2f\n\n", dp$med))
-        cat(sprintf("Lower-half values:\n[%.2f, %.2f]\n\n", min(sel$val_low), max(sel$val_low)))
-        cat(sprintf("Upper-half values:\n[%.2f, %.2f]\n", min(sel$val_high), max(sel$val_high)))
+        cat(sprintf("Selected %d / %d\n", nrow(sel), nrow(sym_df)))
+        cat(sprintf("Median: %.2f\n", dp$med))
+        cat(sprintf("Lower:[%.2f, %.2f]\n", min(sel$val_low), max(sel$val_low)))
+        cat(sprintf("Upper:[%.2f, %.2f]", min(sel$val_high), max(sel$val_high)))
       }
     })
 

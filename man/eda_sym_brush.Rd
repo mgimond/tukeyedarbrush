@@ -10,7 +10,7 @@ eda_sym_brush(
   tukey = FALSE,
   base = exp(1),
   dist_type = c("histogram", "density"),
-  bins = 20,
+  bins = 10,
   inner = 0.75,
   grey = 0.6,
   xlab = NULL
@@ -32,7 +32,7 @@ eda_sym_brush(
 either \code{"histogram"} (default) or \code{"density"}.}
 
 \item{bins}{Integer; initial number of histogram bins when
-\code{dist_type = "histogram"} (defaults to \code{20}).}
+\code{dist_type = "histogram"} (defaults to \code{10}).}
 
 \item{inner}{Fraction of inner data captured by the symmetry quantile shading
 box (defaults to \code{0.75}).}
