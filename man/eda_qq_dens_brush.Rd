@@ -55,8 +55,17 @@ level name.}
 \code{q.type}, or \code{switch}).}
 }
 \value{
-Launches a Shiny application in the default web browser or RStudio
-viewer pane.
+Launches an interactive Shiny application in the default web browser or
+RStudio viewer pane. When exited via the \strong{Done} button, invisibly returns
+a \code{data.frame} of the currently brushed quantile pairs with columns:
+\itemize{
+\item \code{id}: Integer index of the matched quantile pair.
+\item Two numeric columns named after the input variables (or factor levels),
+containing the quantile values under the active power transformation.
+}
+The returned object also includes \code{p} and \code{tukey} attributes recording
+the transformation settings active at export. If no points are brushed, a
+0-row \code{data.frame} is returned.
 }
 \description{
 \code{eda_qq_dens_brush} launches an interactive Shiny
@@ -75,6 +84,9 @@ and quantile interpolation across unequal batch sizes.
 \code{plot = FALSE} disables \code{eda_qq}'s internal static graphics engine.
 Visual styling of the interactive canvas is instead controlled directly by
 \code{eda_qq_dens_brush} via \code{grey}, \code{col_y}, and \code{inner}.
+
+Clicking \strong{Done} closes the application and
+invisibly returns the selected quantile pairs to the R session.
 
 Currently, you cannot modify density parameters.
 
@@ -95,6 +107,11 @@ bass2  <- subset(singer, voice.part == "Bass 2", select = height, drop = TRUE)
 tenor1 <- subset(singer, voice.part == "Tenor 1", select = height, drop = TRUE)
 
 eda_qq_dens_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
+
+# To save selected points to data frame:
+dat_sel <- eda_qq_dens_brush(bass2, tenor1)
+dat_sel
+attributes(dat_sel)
 }
 }
 \seealso{

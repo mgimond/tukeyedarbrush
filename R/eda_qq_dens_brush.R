@@ -33,8 +33,17 @@
 #'   \code{\link[tukeyedar]{eda_qq}} (e.g., \code{base}, \code{fx}, \code{fy},
 #'   \code{q.type}, or \code{switch}).
 #'
-#' @return Launches a Shiny application in the default web browser or RStudio
-#'   viewer pane.
+#' @return Launches an interactive Shiny application in the default web browser or
+#'   RStudio viewer pane. When exited via the \strong{Done} button, invisibly returns
+#'   a \code{data.frame} of the currently brushed quantile pairs with columns:
+#'   \itemize{
+#'     \item \code{id}: Integer index of the matched quantile pair.
+#'     \item Two numeric columns named after the input variables (or factor levels),
+#'       containing the quantile values under the active power transformation.
+#'   }
+#'   The returned object also includes \code{p} and \code{tukey} attributes recording
+#'   the transformation settings active at export. If no points are brushed, a
+#'   0-row \code{data.frame} is returned.
 #'
 #' @details The function uses \code{tukeyedar::eda_qq(..., plot = FALSE)} as a
 #' data-preparation engine to perform missing value removal, power
@@ -47,6 +56,9 @@
 #' \code{plot = FALSE} disables \code{eda_qq}'s internal static graphics engine.
 #' Visual styling of the interactive canvas is instead controlled directly by
 #' \code{eda_qq_dens_brush} via \code{grey}, \code{col_y}, and \code{inner}.
+#'
+#' Clicking \strong{Done} closes the application and
+#'     invisibly returns the selected quantile pairs to the R session.
 #'
 #' Currently, you cannot modify density parameters.
 #'
@@ -69,6 +81,11 @@
 #' tenor1 <- subset(singer, voice.part == "Tenor 1", select = height, drop = TRUE)
 #'
 #' eda_qq_dens_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
+#'
+#' # To save selected points to data frame:
+#' dat_sel <- eda_qq_dens_brush(bass2, tenor1)
+#' dat_sel
+#' attributes(dat_sel)
 #' }
 
 eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md = FALSE,
@@ -109,7 +126,9 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
         # hr(),
         verbatimTextOutput("brush_info"),
         actionButton("help_btn", "Instructions", icon = icon("circle-info"),
-                     style = "margin-bottom: 15px; width: 100%;")
+                     style = "margin-bottom: 15px; width: 100%;"),
+        actionButton("done_btn", "Done", icon = icon("check"),
+                     class = "btn-primary", style = "width: 100%; margin-top: 10px;")
       ),
       mainPanel(
         width = 9,
@@ -121,7 +140,7 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
     )
   )
 
-  # Server Logic
+  # Server Logic ----
   server <- function(input, output, session) {
     # Function to construct the modal dialog
     help_modal <- function() {
@@ -307,7 +326,18 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
         cat(sprintf("%s Range:\n[%.2f, %.2f]\n", y_name, min(sel$y), max(sel$y)))
       }
     })
+
+    # Export selected points to output
+    observeEvent(input$done_btn, {
+      sel <- selected_points()
+      out <- sel[, c("id", "x", "y"), drop = FALSE]
+      names(out) <- c("id", x_name, y_name)
+      attr(out, "p") <- input$p_power
+      attr(out, "tukey") <- input$tukey_opt
+      stopApp(out)
+    })
   }
 
-  shinyApp(ui, server)
+  res <- runApp(shinyApp(ui, server))
+  invisible(res)
 }
