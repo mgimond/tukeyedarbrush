@@ -62,9 +62,9 @@
 #' eda_qq_hist_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
 #'
 #' # To save selected points to data frame:
-#' dat_sel <- eda_qq_hist_brush(bass2, tenor1)
-#' dat_sel
-#' attributes(dat_sel)
+#' sel <- eda_qq_hist_brush(bass2, tenor1)
+#' sel
+#' attributes(sel)
 #' }
 
 eda_qq_hist_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md = FALSE,
@@ -209,7 +209,7 @@ eda_qq_hist_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
 
         sel <- selected_points()
         if (nrow(sel) > 0) {
-          points(sel$x, sel$y, pch = 21, col = "black", bg = "orange", cex = 1.4)
+          points(sel$x, sel$y, pch = 21, col = "darkred", bg = "orange", cex = 1.4)
         }
       } else {
         # --- Tukey Mean-Difference Plot ---

@@ -83,9 +83,9 @@
 #' eda_qq_dens_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
 #'
 #' # To save selected points to data frame:
-#' dat_sel <- eda_qq_dens_brush(bass2, tenor1)
-#' dat_sel
-#' attributes(dat_sel)
+#' sel <- eda_qq_dens_brush(bass2, tenor1)
+#' sel
+#' attributes(sel)
 #' }
 
 eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md = FALSE,
