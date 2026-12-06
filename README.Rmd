@@ -15,8 +15,6 @@ knitr::opts_chunk$set(
 )
 ```
 
-# tukeyedarbrush <a href="https://mgimond.github.io/tukeyedarbrush/"><img src="man/figures/logo.png align="right" height="139" alt="tukeyedarbrush website" /></a>
-
 # tukeyedarbrush
 
 <!-- badges: start -->

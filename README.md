@@ -1,8 +1,6 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# tukeyedarbrush <a href="https://mgimond.github.io/tukeyedarbrush/">\<img src=“man/figures/logo.png align=”right” height=“139” alt=“tukeyedarbrush website” /\></a>
-
 # tukeyedarbrush
 
 <!-- badges: start -->
