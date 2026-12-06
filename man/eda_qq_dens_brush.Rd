@@ -96,6 +96,8 @@ Currently, you cannot modify density parameters.
 \item The right panel dynamically updates to highlight the corresponding quantile slices under the kernel density curves.
 \item If brushed points share identical values (zero-width range), vertical indicator lines are drawn on the density curves instead of shaded sub-polygons.
 }
+
+\figure{qq_dens_brush_man.png}
 }
 \examples{
 \dontrun{

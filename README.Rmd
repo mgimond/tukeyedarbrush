@@ -28,21 +28,22 @@ You can install the development version of `tukeyedarbrush` from GitHub with:
 remotes::install_github("mgimond/tukeyedarbrush")
 ```
 
-## Features
+## Available Functions
 
-### `eda_qq_dens_brush()`
+Each function in `tukeyedarbrush` launches an interactive Shiny app with linked brushing, real-time parameter controls, and a **Done** button that closes the app and invisibly returns the selected observations as a `data.frame`.
 
-Launches an interactive Shiny application featuring side-by-side linked brushing between an empirical Q-Q plot and overlapping kernel density distributions [1]:
+| Function | `tukeyedar` Counterpart | Description | Quick Example |
+| :--- | :--- | :--- | :--- |
+| `eda_qq_dens_brush()` and `eda_qq_hist_brush()`| `eda_qq()` | Empirical Q–Q plot linked to a density or histogram view for comparing two distributions. | `eda_qq_dens_brush(x, y)` |
+| `eda_sym_brush()` | `eda_sym()` | Symmetry Q–Q plot linked to a toggleable histogram or kernel density plot with power transformation (`p`). | `eda_sym_brush(x)` |
+| `eda_rfs_brush()` | `eda_rfs()` | Three-way linked Residual–Fit Spread brushing for univariate grouped data or bivariate `lm` / `eda_lm` models. | `eda_rfs_brush(mtcars, mpg, cyl)` |
+| `eda_lm_brush()` | `eda_lm()` | 2×2 linked brushing across scatter/polynomial fit, R–D, R–F, and variability decomposition plots. | `eda_lm_brush(mtcars, hp, mpg)` |
 
-* **Data preparation via `tukeyedar::eda_qq(..., plot = FALSE)`:** Handles missing value removal, power transformations (`p`), axis formula evaluations (`fx`, `fy`), and quantile interpolation across unequal batch sizes [1].
-* **Linked Brushing:** Drag a rectangular selection box on the Q-Q plot (left) to highlight selected quantile pairs in orange and dynamically shade the corresponding quantile slices under the kernel density curves (right) [1, 2].
-* **Tied Quantiles:** When brushed points share identical values (zero-width range), vertical indicator lines are drawn on the density curves instead of shaded sub-polygons [1, 2].
+## Examples
 
-## Example
+The following example compares the heights of **Bass 2** and **Tenor 1** singers from `lattice::singer`:
 
-The example below compares the heights of **Bass 2** and **Tenor 1** singers from `lattice::singer` [1, 3]:
-
-```{r example, eval = FALSE}
+```{r example1, eval = FALSE}
 library(tukeyedar)
 library(tukeyedarbrush)
 library(shiny)
@@ -55,3 +56,14 @@ eda_qq_dens_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
 ```
 
  ![](man/figures/qq_dens_brush_example.png) 
+ This next example explores the regression model diagnostics while interactively linking points across plots.
+ 
+```{r example2, eval = FALSE}
+singer <- lattice::singer
+bass2  <- subset(singer, voice.part == "Bass 2", select = height, drop = TRUE)
+tenor1 <- subset(singer, voice.part == "Tenor 1", select = height, drop = TRUE)
+
+eda_qq_dens_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
+```
+ 
+ ![](man/figures/qq_lm_brush_example.png) 

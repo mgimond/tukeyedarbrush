@@ -62,6 +62,9 @@ featuring a 2x2 grid of linked plots accompanying \code{\link[tukeyedar]{eda_lm}
 a scatter plot with polynomial fit, a residual-dependence plot, a
 residual-fit plot, and a jittered variability decomposition plot.
 }
+\details{
+\figure{qq_lm_brush_man.png}
+}
 \examples{
 \dontrun{
 library(tukeyedar)

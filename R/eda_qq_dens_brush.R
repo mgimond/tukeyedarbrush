@@ -69,6 +69,8 @@
 #'   \item If brushed points share identical values (zero-width range), vertical indicator lines are drawn on the density curves instead of shaded sub-polygons.
 #' }
 #'
+#' ![Interactive regression brushing interface](qq_dens_brush_man.png)
+#'
 #' @seealso \code{\link[tukeyedar]{eda_qq}}, \code{\link[tukeyedar]{eda_dens}}
 #'
 #' @examples
@@ -152,6 +154,8 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
     sidebarLayout(
       sidebarPanel(
         width = 3,
+        actionButton("help_btn", "Instructions", icon = icon("circle-info"),
+                     style = "margin-bottom: 15px; width: 100%;"),
         sliderInput("p_power", "Power (p):",
                     min = -2, max = 2, value = p, step = 0.25, ticks = TRUE),
         checkboxInput("tukey_opt", "Tukey Power (p)", value = tukey),
@@ -160,8 +164,6 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
         # helpText("Instructions: Drag a selection rectangle on the left plot to highlight matching points and density ranges (right)."),
         # hr(),
         verbatimTextOutput("brush_info"),
-        actionButton("help_btn", "Instructions", icon = icon("circle-info"),
-                     style = "margin-bottom: 15px; width: 100%;"),
         actionButton("done_btn", "Done", icon = icon("check"),
                      class = "btn-success", style = "width: 100%; margin-top: 10px;")
       ),

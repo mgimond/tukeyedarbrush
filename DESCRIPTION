@@ -15,5 +15,7 @@ Imports:
     shiny,
     stats,
     tukeyedar
+Remotes:
+    mgimond/tukeyedar
 URL: https://github.com/mgimond/tukeyedarbrush
 BugReports: https://github.com/mgimond/tukeyedarbrush/issues

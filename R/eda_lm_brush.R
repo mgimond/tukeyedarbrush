@@ -36,6 +36,10 @@
 #'   \code{fitted}, \code{residuals}, \code{fit_centered}), with \code{poly},
 #'   \code{px}, \code{py}, and \code{tukey} attributes.
 #'
+#' @details
+#' ![Interactive regression brushing interface](qq_lm_brush_man.png)
+#'
+#'
 #' @seealso \code{\link[tukeyedar]{eda_lm}}, \code{\link[tukeyedar]{plot.eda_lm}},
 #'   \code{\link[tukeyedar]{eda_vd}}
 #'
