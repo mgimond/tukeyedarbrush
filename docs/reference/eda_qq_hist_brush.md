@@ -120,7 +120,7 @@ selected quantile pairs to the R session.
 ## See also
 
 [`eda_qq`](https://mgimond.github.io/tukeyedar/reference/eda_qq.html),
-[`eda_qq_dens_brush`](eda_qq_dens_brush.md)
+[`eda_qq_dens_brush`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_dens_brush.md)
 
 ## Examples
 

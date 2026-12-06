@@ -115,8 +115,8 @@ the median in the upper half.
 ## See also
 
 [`eda_sym`](https://mgimond.github.io/tukeyedar/reference/eda_sym.html),
-[`eda_qq_dens_brush`](eda_qq_dens_brush.md),
-[`eda_qq_hist_brush`](eda_qq_hist_brush.md)
+[`eda_qq_dens_brush`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_dens_brush.md),
+[`eda_qq_hist_brush`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_hist_brush.md)
 
 ## Examples
 

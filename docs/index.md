@@ -1,5 +1,7 @@
 # tukeyedarbrush
 
+![](reference/figures/logo_tukeyedarbrush.svg)
+
 `tukeyedarbrush` provides interactive Shiny brushing tools built on top
 of [`tukeyedar`](https://github.com/mgimond/tukeyedar) for exploratory
 data analysis.
@@ -24,10 +26,10 @@ that closes the app and invisibly returns the selected observations as a
 
 | Function | `tukeyedar` Counterpart | Description | Quick Example |
 |:---|:---|:---|:---|
-| [`eda_qq_dens_brush()`](reference/eda_qq_dens_brush.md) and [`eda_qq_hist_brush()`](reference/eda_qq_hist_brush.md) | [`eda_qq()`](https://mgimond.github.io/tukeyedar/reference/eda_qq.html) | Empirical Q–Q plot linked to a density or histogram view for comparing two distributions. | `eda_qq_dens_brush(x, y)` |
-| [`eda_sym_brush()`](reference/eda_sym_brush.md) | [`eda_sym()`](https://mgimond.github.io/tukeyedar/reference/eda_sym.html) | Symmetry Q–Q plot linked to a toggleable histogram or kernel density plot with power transformation (`p`). | `eda_sym_brush(x)` |
-| [`eda_rfs_brush()`](reference/eda_rfs_brush.md) | [`eda_rfs()`](https://mgimond.github.io/tukeyedar/reference/eda_rfs.html) | Three-way linked Residual–Fit Spread brushing for univariate grouped data or bivariate `lm` / `eda_lm` models. | `eda_rfs_brush(mtcars, mpg, cyl)` |
-| [`eda_lm_brush()`](reference/eda_lm_brush.md) | [`eda_lm()`](https://mgimond.github.io/tukeyedar/reference/eda_lm.html) | 2×2 linked brushing across scatter/polynomial fit, R–D, R–F, and variability decomposition plots. | `eda_lm_brush(mtcars, hp, mpg)` |
+| [`eda_qq_dens_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_dens_brush.md) and [`eda_qq_hist_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_hist_brush.md) | [`eda_qq()`](https://mgimond.github.io/tukeyedar/reference/eda_qq.html) | Empirical Q–Q plot linked to a density or histogram view for comparing two distributions. | `eda_qq_dens_brush(x, y)` |
+| [`eda_sym_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_sym_brush.md) | [`eda_sym()`](https://mgimond.github.io/tukeyedar/reference/eda_sym.html) | Symmetry Q–Q plot linked to a toggleable histogram or kernel density plot with power transformation (`p`). | `eda_sym_brush(x)` |
+| [`eda_rfs_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_rfs_brush.md) | [`eda_rfs()`](https://mgimond.github.io/tukeyedar/reference/eda_rfs.html) | Three-way linked Residual–Fit Spread brushing for univariate grouped data or bivariate `lm` / `eda_lm` models. | `eda_rfs_brush(mtcars, mpg, cyl)` |
+| [`eda_lm_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_lm_brush.md) | [`eda_lm()`](https://mgimond.github.io/tukeyedar/reference/eda_lm.html) | 2×2 linked brushing across scatter/polynomial fit, R–D, R–F, and variability decomposition plots. | `eda_lm_brush(mtcars, hp, mpg)` |
 
 ## Examples
 

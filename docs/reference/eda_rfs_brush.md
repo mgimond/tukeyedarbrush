@@ -140,9 +140,9 @@ spread.
 ## See also
 
 [`eda_rfs`](https://mgimond.github.io/tukeyedar/reference/eda_rfs.html),
-[`eda_lm_brush`](eda_lm_brush.md),
-[`eda_qq_dens_brush`](eda_qq_dens_brush.md),
-[`eda_sym_brush`](eda_sym_brush.md)
+[`eda_lm_brush`](https://mgimond.github.io/tukeyedarbrush/reference/eda_lm_brush.md),
+[`eda_qq_dens_brush`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_dens_brush.md),
+[`eda_sym_brush`](https://mgimond.github.io/tukeyedarbrush/reference/eda_sym_brush.md)
 
 ## Examples
 
