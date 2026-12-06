@@ -3,6 +3,20 @@
 
 # tukeyedarbrush
 
+<!-- badges: start -->
+
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![R-CMD-check](https://github.com/mgimond/tukeyedarbrush/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mgimond/tukeyedarbrush/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
+<!-- badges: start -->
+
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![R-CMD-check](%5Bsuspicious%20link%20removed%5D)](%5Bsuspicious%20link%20removed%5D)
+<!-- badges: end -->
+
 `tukeyedarbrush` provides interactive Shiny brushing tools built on top
 of [`tukeyedar`](https://github.com/mgimond/tukeyedar) for exploratory
 data analysis.
