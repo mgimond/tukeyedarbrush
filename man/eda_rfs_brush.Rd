@@ -9,6 +9,9 @@ eda_rfs_brush(
   x = NULL,
   grp = NULL,
   p = 1,
+  px = 1,
+  py = 1,
+  poly = 1,
   tukey = FALSE,
   base = exp(1),
   stat = mean,
@@ -22,7 +25,7 @@ eda_rfs_brush(
 }
 \arguments{
 \item{dat}{A univariate data frame, or a fitted model object of class
-\code{lm}, \code{eda_lm}, or \code{eda_rline}.}
+\code{lm} or \code{eda_lm}.}
 
 \item{x}{Unquoted continuous variable column (if \code{dat} is a data frame).}
 
@@ -32,11 +35,20 @@ eda_rfs_brush(
 \code{\link[tukeyedar]{eda_re}} (applies to univariate data frames only;
 defaults to \code{1}).}
 
-\item{tukey}{Logical; initial setting for Tukey power transformation vs Box-Cox
-(applies to univariate data frames only; defaults to \code{FALSE}).}
+\item{px}{Numeric; initial power transformation exponent for the predictor
+\code{x} (applies to bivariate models only; defaults to \code{1}).}
 
-\item{base}{Numeric; base used with \code{log()} when \code{p = 0}
-(defaults to \code{exp(1)}).}
+\item{py}{Numeric; initial power transformation exponent for the response
+\code{y} (applies to bivariate models only; defaults to \code{1}).}
+
+\item{poly}{Integer; initial polynomial order from \code{0} to \code{5}
+(applies to bivariate models only). When omitted, inferred from \code{dat}.}
+
+\item{tukey}{Logical; initial setting for Tukey power transformation vs Box-Cox
+(defaults to \code{FALSE}).}
+
+\item{base}{Numeric; base used with \code{log()} when \code{p = 0},
+\code{px = 0}, or \code{py = 0} (defaults to \code{exp(1)}).}
 
 \item{stat}{Summary statistic function used to fit group locations and
 center fitted values: \code{mean} (default) or \code{median}.}
@@ -59,7 +71,7 @@ region on both RFS panels (defaults to \code{TRUE}).}
 }
 \value{
 Launches an interactive Shiny application in the default web browser or
-RStudio viewer pane. When exited via the \strong{Done (Return Selection)}
+RStudio viewer pane. When exited via the \strong{Done}
 button, invisibly returns a \code{data.frame} of the currently brushed
 observations containing:
 \itemize{
@@ -79,19 +91,12 @@ plot with fitted model for bivariate regressions) to side-by-side
 Residual-Fit Spread quantile panels.
 }
 \details{
-For bivariate models (\code{lm}, \code{eda_lm}, or \code{eda_rline}), enabling
+For bivariate models (\code{lm} or \code{eda_lm}), enabling
 \code{Show Inner 90\% Region} (\code{q = TRUE}) draws a diagonal shaded ribbon
-around the fitted line on the scatter plot, bounded by the lower and upper
+around the fitted curve on the scatter plot, bounded by the lower and upper
 quantiles of the \strong{residuals} (\code{inner = 0.9} by default). This
 directly mirrors the horizontal residual band in the RFS panels so you can
 see which observations fall inside or outside the core residual spread.
-
-\bold{Comparison with \code{\link[tukeyedar]{eda_lm}}:} Note that this ribbon
-differs from the shaded region in \code{eda_lm(..., q = TRUE)}. Whereas
-\code{eda_rfs_brush} shades a conditional band around the fitted model based
-on the inner fraction of residuals, \code{eda_lm} draws axis-aligned
-rectangles covering the marginal inner quantiles of \code{x} and \code{y}
-separately (68\\% by default, for comparison with \eqn{\pm 1} SD lines).
 }
 \examples{
 \dontrun{
@@ -102,12 +107,12 @@ library(shiny)
 # Univariate grouped example
 sel1 <- eda_rfs_brush(mtcars, mpg, cyl)
 
-# Bivariate regression example
-M1 <- eda_lm(mtcars, hp, mpg)
+# Bivariate regression example (2nd-order polynomial carries over)
+M1 <- eda_lm(mtcars, hp, mpg, poly = 2)
 sel2 <- eda_rfs_brush(M1)
 }
 }
 \seealso{
-\code{\link[tukeyedar]{eda_rfs}}, \code{\link{eda_qq_dens_brush}},
-\code{\link{eda_sym_brush}}
+\code{\link[tukeyedar]{eda_rfs}}, \code{\link{eda_lm_brush}},
+\code{\link{eda_qq_dens_brush}}, \code{\link{eda_sym_brush}}
 }

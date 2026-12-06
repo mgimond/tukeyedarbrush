@@ -229,7 +229,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
       session$resetBrush("vd_brush")
     }, ignoreInit = TRUE)
 
-    # 1. Scatter Plot Brush
+    # Scatter Plot Brush ----
     observeEvent(input$scatter_brush, {
       if (!is.null(input$scatter_brush)) {
         dp <- data_prep()
@@ -245,7 +245,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
       }
     }, ignoreNULL = FALSE)
 
-    # 2. Residual-Dependence Plot Brush
+    # Residual-Dependence Plot Brush ----
     observeEvent(input$rd_brush, {
       if (!is.null(input$rd_brush)) {
         dp <- data_prep()
@@ -261,7 +261,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
       }
     }, ignoreNULL = FALSE)
 
-    # 3. Residual-Fit Plot Brush
+    # Residual-Fit Plot Brush ----
     observeEvent(input$rf_brush, {
       if (!is.null(input$rf_brush)) {
         dp <- data_prep()
@@ -277,7 +277,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
       }
     }, ignoreNULL = FALSE)
 
-    # 4. Variability Decomposition Plot Brush
+    # Variability Decomposition Plot Brush ----
     observeEvent(input$vd_brush, {
       if (!is.null(input$vd_brush)) {
         dp <- data_prep()
@@ -319,7 +319,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
 
     plotcol <- rgb(1 - grey, 1 - grey, 1 - grey)
 
-    # 1. Top-Left: Scatter Plot with Fitted Curve
+    #  Top-Left: Scatter Plot with Fitted Curve ----
     output$scatter_plot <- renderPlot({
       dp <- data_prep()
       df <- dp$df
@@ -362,7 +362,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
       if (is.null(w)) 340 else min(w, 460)
     })
 
-    # 2. Top-Right: Residual-Dependence Plot
+    # Top-Right: Residual-Dependence Plot ----
     output$rd_plot <- renderPlot({
       dp <- data_prep()
       df <- dp$df
@@ -394,7 +394,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
       if (is.null(w)) 340 else min(w, 460)
     })
 
-    # 3. Bottom-Left: Residual-Fit Plot
+    # Bottom-Left: Residual-Fit Plot ----
     output$rf_plot <- renderPlot({
       dp <- data_prep()
       df <- dp$df
@@ -428,7 +428,7 @@ eda_lm_brush <- function(dat, x, y, px = 1, py = 1, poly = 1,
       if (is.null(w)) 340 else min(w, 460)
     })
 
-    # 4. Bottom-Right: Variability Decomposition (Boxplots + Brushed Points)
+    # Bottom-Right: Variability Decomposition (Boxplots + Brushed Points) ----
     output$vd_plot <- renderPlot({
       dp <- data_prep()
       df <- dp$df

@@ -113,14 +113,49 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
 
   # UI Layout
   ui <- fluidPage(
+
+    tags$head(tags$style( HTML("
+      .well { padding: 10px 12px; }
+      .well .form-group { margin-bottom: 8px; }
+      .radio-inline + .radio-inline { margin-left: 0; }
+      .radio-inline { margin-right: 12px; }
+      #brush_info {
+        font-size: 10px;
+        line-height: 1.3;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+      }
+      #dist_type .radio-inline {
+         font-size: 13px; font-weight: normal; align-items: center;
+         display: inline-flex;}
+      #dist_type .radio-inline input[type=\"radio\"] {
+          position: static; margin: 0 5px 0 0;}
+      @media (min-width: 768px) {
+     .container-fluid > .row {
+       display: flex;
+       flex-wrap: nowrap;
+     }
+     .container-fluid > .row > .col-sm-3 {
+       flex: 0 0 230px;
+       width: 230px;
+       max-width: 230px;
+     }
+     .container-fluid > .row > .col-sm-9 {
+       flex: 1 1 auto;
+       width: auto;
+       min-width: 0;
+      }
+     }"
+    ))),
+
     titlePanel(paste("Interactive Q-Q & Density Brushing:", x_name, "vs", y_name)),
     sidebarLayout(
       sidebarPanel(
         width = 3,
-        sliderInput("p_power", "Power Transformation (p):",
+        sliderInput("p_power", "Power (p):",
                     min = -2, max = 2, value = p, step = 0.25, ticks = TRUE),
-        checkboxInput("tukey_opt", "Tukey Power Transformation", value = tukey),
-        checkboxInput("md_opt", "Tukey Mean-Difference Plot", value = md),
+        checkboxInput("tukey_opt", "Tukey Power (p)", value = tukey),
+        checkboxInput("md_opt", "Tukey M-D Plot", value = md),
         # hr(),
         # helpText("Instructions: Drag a selection rectangle on the left plot to highlight matching points and density ranges (right)."),
         # hr(),
@@ -128,7 +163,7 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
         actionButton("help_btn", "Instructions", icon = icon("circle-info"),
                      style = "margin-bottom: 15px; width: 100%;"),
         actionButton("done_btn", "Done", icon = icon("check"),
-                     class = "btn-primary", style = "width: 100%; margin-top: 10px;")
+                     class = "btn-success", style = "width: 100%; margin-top: 10px;")
       ),
       mainPanel(
         width = 9,
@@ -321,9 +356,9 @@ eda_qq_dens_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
       if (nrow(sel) == 0) {
         cat("No points selected.\nDrag a selection box over points on the left plot.")
       } else {
-        cat(sprintf("Selected %d of %d quantile pairs\n\n", nrow(sel), nrow(qq_df)))
-        cat(sprintf("%s Range:\n[%.2f, %.2f]\n\n", x_name, min(sel$x), max(sel$x)))
-        cat(sprintf("%s Range:\n[%.2f, %.2f]\n", y_name, min(sel$y), max(sel$y)))
+        cat(sprintf("Selected: %d / %d \n", nrow(sel), nrow(qq_df)))
+        cat(sprintf("%s:[%.2f, %.2f]\n", x_name, min(sel$x), max(sel$x)))
+        cat(sprintf("%s:[%.2f, %.2f]", y_name, min(sel$y), max(sel$y)))
       }
     })
 

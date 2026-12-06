@@ -15,7 +15,7 @@
 #' @param p Numeric; initial power transformation exponent passed to \code{\link[tukeyedar]{eda_qq}} (defaults to \code{1}).
 #' @param tukey Logical; initial setting for Tukey power transformation vs Box-Cox (defaults to \code{FALSE}).
 #' @param md Logical; if \code{TRUE}, initializes the left panel as a Tukey Mean-Difference plot (defaults to \code{FALSE}).
-#' @param bins Integer; number of histogram bins (defaults to \code{20}).
+#' @param bins Integer; number of histogram bins (defaults to \code{10}).
 #' @param inner Fraction of inner data captured by the quantile shading box (defaults to \code{0.75}).
 #' @param grey Grey level applied to plot borders and axis annotations (\code{0} to \code{1}, with \code{1} = black).
 #' @param xlab Label for the x-variable. Defaults to the variable or factor level name.
@@ -68,7 +68,7 @@
 #' }
 
 eda_qq_hist_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md = FALSE,
-                              bins = 20, inner = 0.75, grey = 0.6,
+                              bins = 10, inner = 0.75, grey = 0.6,
                               xlab = NULL, ylab = NULL, ...) {
 
   # Capture caller environment for NSE evaluation
@@ -90,22 +90,56 @@ eda_qq_hist_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
 
   # UI Layout ----
   ui <- fluidPage(
+
+    tags$head(tags$style( HTML("
+      .well { padding: 10px 12px; }
+      .well .form-group { margin-bottom: 8px; }
+      .radio-inline + .radio-inline { margin-left: 0; }
+      .radio-inline { margin-right: 12px; }
+      #brush_info {
+        font-size: 10px;
+        line-height: 1.3;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+      }
+      #dist_type .radio-inline {
+         font-size: 13px; font-weight: normal; align-items: center;
+         display: inline-flex;}
+      #dist_type .radio-inline input[type=\"radio\"] {
+          position: static; margin: 0 5px 0 0;}
+      @media (min-width: 768px) {
+     .container-fluid > .row {
+       display: flex;
+       flex-wrap: nowrap;
+     }
+     .container-fluid > .row > .col-sm-3 {
+       flex: 0 0 230px;
+       width: 230px;
+       max-width: 230px;
+     }
+     .container-fluid > .row > .col-sm-9 {
+       flex: 1 1 auto;
+       width: auto;
+       min-width: 0;
+      }
+     }"
+    ))),
+
     titlePanel(paste("Interactive Q-Q & Histogram Brushing:", x_name, "vs", y_name)),
     sidebarLayout(
       sidebarPanel(
         width = 3,
-        sliderInput("p_power", "Power Transformation (p):",
+        actionButton("help_btn", " Instructions", icon = icon("circle-info"),
+                     style = "margin-bottom: 15px; width: 100%;"),
+        sliderInput("p_power", "Power (p):",
                     min = -2, max = 2, value = p, step = 0.25, ticks = TRUE),
         sliderInput("n_bins", "Histogram Bins:",
                     min = 5, max = 50, value = bins, step = 1),
-        checkboxInput("tukey_opt", "Tukey Power Transformation", value = tukey),
-        checkboxInput("md_opt", "Tukey Mean-Difference Plot", value = md),
-        hr(),
+        checkboxInput("tukey_opt", "Tukey Power (p)", value = tukey),
+        checkboxInput("md_opt", "Tukey M-D Plot", value = md),
         verbatimTextOutput("brush_info"),
-        actionButton("help_btn", " Instructions", icon = icon("circle-info"),
-                     style = "margin-bottom: 15px; width: 100%;"),
         actionButton("done_btn", "Done", icon = icon("check"),
-                     class = "btn-primary", style = "width: 100%; margin-top: 10px;")
+                     class = "btn-success", style = "width: 100%; margin-top: 10px;")
       ),
       mainPanel(
         width = 9,
@@ -300,9 +334,9 @@ eda_qq_hist_brush <- function(x, y = NULL, fac = NULL, p = 1, tukey = FALSE, md 
       if (nrow(sel) == 0) {
         cat("No points selected.\nDrag a selection box over points on the left plot.")
       } else {
-        cat(sprintf("Selected %d of %d quantile pairs\n\n", nrow(sel), nrow(qq_df)))
-        cat(sprintf("%s Range:\n[%.2f, %.2f]\n\n", x_name, min(sel$x), max(sel$x)))
-        cat(sprintf("%s Range:\n[%.2f, %.2f]\n", y_name, min(sel$y), max(sel$y)))
+        cat(sprintf("Selected %d / %d \n", nrow(sel), nrow(qq_df)))
+        cat(sprintf("%s:[%.2f, %.2f]\n", x_name, min(sel$x), max(sel$x)))
+        cat(sprintf("%s:[%.2f, %.2f]", y_name, min(sel$y), max(sel$y)))
       }
     })
 

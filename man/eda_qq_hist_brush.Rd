@@ -11,7 +11,7 @@ eda_qq_hist_brush(
   p = 1,
   tukey = FALSE,
   md = FALSE,
-  bins = 20,
+  bins = 10,
   inner = 0.75,
   grey = 0.6,
   xlab = NULL,
@@ -32,7 +32,7 @@ eda_qq_hist_brush(
 
 \item{md}{Logical; if \code{TRUE}, initializes the left panel as a Tukey Mean-Difference plot (defaults to \code{FALSE}).}
 
-\item{bins}{Integer; number of histogram bins (defaults to \code{20}).}
+\item{bins}{Integer; number of histogram bins (defaults to \code{10}).}
 
 \item{inner}{Fraction of inner data captured by the quantile shading box (defaults to \code{0.75}).}
 

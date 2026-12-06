@@ -29,6 +29,7 @@ importFrom(graphics,
 )
 importFrom(stats,
   ave,
+  coef,
   density,
   lm,
   loess.smooth,
