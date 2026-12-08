@@ -1,3 +1,4 @@
+#' @export
 #' @import shiny
 #' @importFrom graphics par plot rect abline points polygon legend box
 #' @importFrom stats quantile median density
