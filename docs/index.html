@@ -13,6 +13,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Interactive Brushing Tools for tukeyedar">
 <meta name="description" content="Provides interactive Shiny brushing tools linked to tukeyedar EDA plots.">
 <meta property="og:description" content="Provides interactive Shiny brushing tools linked to tukeyedar EDA plots.">
+<meta property="og:image" content="https://mgimond.github.io/tukeyedarbrush/logo.svg">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -45,10 +46,11 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9"><p><img src="reference/figures/logo_tukeyedarbrush.svg" align="right" width="180"></p>
-<div class="section level1">
-<div class="page-header"><h1 id="tukeyedarbrush">tukeyedarbrush<a class="anchor" aria-label="anchor" href="#tukeyedarbrush"></a>
-</h1></div>
+  <main id="main" class="col-md-9"><div class="section level1">
+<div class="page-header">
+<img src="logo.svg" class="logo" alt=""><h1 id="tukeyedarbrush">tukeyedarbrush<a class="anchor" aria-label="anchor" href="#tukeyedarbrush"></a>
+</h1>
+</div>
 <!-- badges: start -->
 
 <p><code>tukeyedarbrush</code> provides interactive Shiny brushing tools built on top of <a href="https://github.com/mgimond/tukeyedar" class="external-link"><code>tukeyedar</code></a> for exploratory data analysis.</p>
@@ -58,7 +60,7 @@
 <p>You can install the development version of <code>tukeyedarbrush</code> from GitHub with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"mgimond/tukeyedarbrush"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"mgimond/tukeyedarbrush"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="available-functions">Available Functions<a class="anchor" aria-label="anchor" href="#available-functions"></a>
@@ -115,7 +117,6 @@
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mgimond.github.io/tukeyedar/" class="external-link">tukeyedar</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mgimond/tukeyedarbrush" class="external-link">tukeyedarbrush</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">singer</span> <span class="op">&lt;-</span> <span class="fu">lattice</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/lattice/man/singer.html" class="external-link">singer</a></span></span>
 <span><span class="va">bass2</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">singer</span>, <span class="va">voice.part</span> <span class="op">==</span> <span class="st">"Bass 2"</span>, select <span class="op">=</span> <span class="va">height</span>, drop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -124,15 +125,10 @@
 <span><span class="fu"><a href="reference/eda_qq_dens_brush.html">eda_qq_dens_brush</a></span><span class="op">(</span><span class="va">bass2</span>, <span class="va">tenor1</span>, xlab <span class="op">=</span> <span class="st">"Bass 2"</span>, ylab <span class="op">=</span> <span class="st">"Tenor 1"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/qq_dens_brush_example.png"> This next example explores the regression model diagnostics while interactively linking points across plots.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">singer</span> <span class="op">&lt;-</span> <span class="fu">lattice</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/lattice/man/singer.html" class="external-link">singer</a></span></span>
-<span><span class="va">bass2</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">singer</span>, <span class="va">voice.part</span> <span class="op">==</span> <span class="st">"Bass 2"</span>, select <span class="op">=</span> <span class="va">height</span>, drop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">tenor1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">singer</span>, <span class="va">voice.part</span> <span class="op">==</span> <span class="st">"Tenor 1"</span>, select <span class="op">=</span> <span class="va">height</span>, drop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/eda_qq_dens_brush.html">eda_qq_dens_brush</a></span><span class="op">(</span><span class="va">bass2</span>, <span class="va">tenor1</span>, xlab <span class="op">=</span> <span class="st">"Bass 2"</span>, ylab <span class="op">=</span> <span class="st">"Tenor 1"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">sel</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/eda_lm_brush.html">eda_lm_brush</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">hp</span>, <span class="va">mpg</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/qq_lm_brush_example.png"></p>
 </div>
 </div>
-
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">

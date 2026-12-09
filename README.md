@@ -46,7 +46,6 @@ singers from `lattice::singer`:
 ``` r
 library(tukeyedar)
 library(tukeyedarbrush)
-library(shiny)
 
 singer <- lattice::singer
 bass2  <- subset(singer, voice.part == "Bass 2", select = height, drop = TRUE)
@@ -60,11 +59,7 @@ the regression model diagnostics while interactively linking points
 across plots.
 
 ``` r
-singer <- lattice::singer
-bass2  <- subset(singer, voice.part == "Bass 2", select = height, drop = TRUE)
-tenor1 <- subset(singer, voice.part == "Tenor 1", select = height, drop = TRUE)
-
-eda_qq_dens_brush(bass2, tenor1, xlab = "Bass 2", ylab = "Tenor 1")
+sel <- eda_lm_brush(mtcars, hp, mpg)
 ```
 
 ![](man/figures/qq_lm_brush_example.png)
