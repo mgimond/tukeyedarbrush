@@ -2,8 +2,12 @@
 
 ## All functions
 
+- [`eda_lm_box_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_lm_box_brush.md)
+  : Interactive Linked Brushing for Regression and Grouped Boxplots
 - [`eda_lm_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_lm_brush.md)
   : Interactive Linked Brushing for Linear & Polynomial Regression
+- [`eda_qq_box_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_box_brush.md)
+  : Interactive Linked Brushing for Q-Q and Grouped Boxplots
 - [`eda_qq_dens_brush()`](https://mgimond.github.io/tukeyedarbrush/reference/eda_qq_dens_brush.md)
   : Interactive Linked Brushing for Empirical Q-Q and Density
   Distributions

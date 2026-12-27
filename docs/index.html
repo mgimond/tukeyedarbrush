@@ -6,6 +6,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Interactive Brushing Tools for tukeyedar • tukeyedarbrush</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
@@ -23,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">tukeyedarbrush</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,6 +95,12 @@
 <td align="left"><code>eda_qq_dens_brush(x, y)</code></td>
 </tr>
 <tr>
+<td align="left"><code><a href="reference/eda_qq_box_brush.html">eda_qq_box_brush()</a></code></td>
+<td align="left"><code><a href="https://mgimond.github.io/tukeyedar/reference/eda_qq.html" class="external-link">eda_qq()</a></code></td>
+<td align="left">Empirical Q–Q (or Tukey M–D) plot bidirectionally linked to stacked, jittered grouped boxplots for both batches, with power transformation (<code>p</code>) and grouping controls.</td>
+<td align="left"><code>eda_qq_box_brush(df, mpg, trans)</code></td>
+</tr>
+<tr>
 <td align="left"><code><a href="reference/eda_sym_brush.html">eda_sym_brush()</a></code></td>
 <td align="left"><code><a href="https://mgimond.github.io/tukeyedar/reference/eda_sym.html" class="external-link">eda_sym()</a></code></td>
 <td align="left">Symmetry Q–Q plot linked to a toggleable histogram or kernel density plot with power transformation (<code>p</code>).</td>
@@ -106,6 +117,12 @@
 <td align="left"><code><a href="https://mgimond.github.io/tukeyedar/reference/eda_lm.html" class="external-link">eda_lm()</a></code></td>
 <td align="left">2×2 linked brushing across scatter/polynomial fit, R–D, R–F, and variability decomposition plots.</td>
 <td align="left"><code>eda_lm_brush(mtcars, hp, mpg)</code></td>
+</tr>
+<tr>
+<td align="left"><code><a href="reference/eda_lm_box_brush.html">eda_lm_box_brush()</a></code></td>
+<td align="left"><code><a href="https://mgimond.github.io/tukeyedar/reference/eda_lm.html" class="external-link">eda_lm()</a></code></td>
+<td align="left">Three-way linked brushing across a scatter/polynomial fit plot and stacked, jittered grouped boxplots for <code>x</code> and <code>y</code>, with an optional subset regression fit.</td>
+<td align="left"><code>eda_lm_box_brush(df, hp, mpg)</code></td>
 </tr>
 </tbody>
 </table>
@@ -126,7 +143,13 @@
 <p><img src="reference/figures/qq_dens_brush_example.png"> This next example explores the regression model diagnostics while interactively linking points across plots.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sel</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/eda_lm_brush.html">eda_lm_brush</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="va">hp</span>, <span class="va">mpg</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/qq_lm_brush_example.png"></p>
+<p><img src="reference/figures/qq_lm_brush_example.png"> This next example generates a regression model subset for the observations selected in the boxplots.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
+<span><span class="va">df</span><span class="op">$</span><span class="va">cyl_f</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">cyl</span><span class="op">)</span></span>
+<span><span class="va">df</span><span class="op">$</span><span class="va">gear_f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">gear</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/eda_lm_box_brush.html">eda_lm_box_brush</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">hp</span>, <span class="va">mpg</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/eda_lm_box_brush.png"></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
