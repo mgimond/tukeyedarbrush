@@ -1,6 +1,6 @@
 Package: tukeyedarbrush
 Title: Interactive Brushing Tools for tukeyedar
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: 
     person("Manuel", "Gimond", email = "mgimond@gmail.com", role = c("aut", "cre"))
 Description: Provides interactive Shiny brushing tools linked to tukeyedar
@@ -17,5 +17,6 @@ Imports:
     tukeyedar
 Remotes:
     mgimond/tukeyedar
-URL: https://github.com/mgimond/tukeyedarbrush
+URL: https://github.com/mgimond/tukeyedarbrush,
+    https://mgimond.github.io/tukeyedarbrush/
 BugReports: https://github.com/mgimond/tukeyedarbrush/issues
